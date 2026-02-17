@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Manager Dashboard | FlowDesk</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="dashboard-body">
+
+<header class="main-header">
+  <h1>Manager Dashboard</h1>
+  <button class="btn danger" onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+
+  <!-- ===== Stats Section ===== -->
+  <div class="stats">
+    <div class="stat-card">
+      <h4>Total Requests</h4>
+      <p id="totalCount">0</p>
+    </div>
+
+    <div class="stat-card approved">
+      <h4>Approved</h4>
+      <p id="approvedCount">0</p>
+    </div>
+
+    <div class="stat-card rejected">
+      <h4>Rejected</h4>
+      <p id="rejectedCount">0</p>
+    </div>
+  
+  <div class="stat-card pending">
+    <h4>Pending</h4>
+    <p id="pendingCount">0</p>
+  </div>
+</div>
+  
+  <div class="card">
+  <h3>Request Overview</h3>
+  <div class="chart-container">
+    <canvas id="requestChart"></canvas>
+  </div>
+</div>
+  
+
+  <div class="card">
+    <h3>Pending Requests</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Employee</th>
+          <th>Title</th>
+          <th>Type</th>
+          <th>Date</th>
+          <th>Remarks</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="pendingTable"></tbody>
+    </table>
+  </div>
+
+</div>
+
+
+
+<!-- Remarks Modal -->
+<div id="remarksModal" class="modal">
+  <div class="modal-content">
+    <h3>Remarks</h3>
+    <p id="remarksText"></p>
+    <button class="btn primary" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/js/manager.js"></script>
+
+</body>
+</html>

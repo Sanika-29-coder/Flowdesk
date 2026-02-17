@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Employee Dashboard | FlowDesk</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+
+<header class="main-header">
+  <h1>Employee Dashboard</h1>
+  <button class="btn danger" id="logoutBtn">Logout</button>
+</header>
+
+
+<div class="container">
+
+  <!-- Create Request -->
+  <div class="card">
+    <h3>Create Request</h3>
+
+    <input id="title" placeholder="Request Title">
+    <textarea id="description" placeholder="Request Description"></textarea>
+
+    <select id="type">
+      <option>IT</option>
+      <option>Leave</option>
+      <option>Resource</option>
+      <option>Other</option>
+    </select>
+
+    <button class="btn primary" id="submitBtn">Submit Request</button>
+  </div>
+
+  <!-- My Requests -->
+  <div class="card">
+    <h3>My Requests</h3>
+
+    <!-- SEARCH + FILTER -->
+    <div class="toolbar">
+      <input id="searchBox" placeholder="Search by title...">
+      <select id="statusFilter">
+        <option value="all">All Status</option>
+        <option value="SUBMITTED">Submitted</option>
+        <option value="APPROVED">Approved</option>
+        <option value="REJECTED">Rejected</option>
+      </select>
+      <button class="btn secondary" id="sortBtn">Sort by Date</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Type</th>
+          <th>Status</th>
+          <th>Date</th>
+          <th>Remarks</th>
+        </tr>
+      </thead>
+      <tbody id="requestTable"></tbody>
+    </table>
+
+    <p id="emptyMsg" style="display:none;text-align:center;color:#6b7280">
+      No requests found
+    </p>
+  </div>
+</div>
+
+<!-- Remarks Modal -->
+<div id="remarksModal" class="modal">
+  <div class="modal-content">
+    <h3>Remarks</h3>
+    <p id="remarksText"></p>
+    <button class="btn primary">Close</button>
+  </div>
+</div>
+
+<!-- JS -->
+<script src="/js/employee.js"></script>
+</body>
+</html>
